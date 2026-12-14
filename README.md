@@ -49,13 +49,9 @@ hermes config get display.language   # ko
 | --- | --- | --- |
 | CLI, gateway replies, approval prompts | bundled `locales/ko.yaml` | maintained in hermes-agent |
 | TUI | bundled `locales/ko.tui.yaml` | maintained in hermes-agent |
-| Desktop | this pack, `locales/ko.desktop.yaml` | 5,282 of 5,384 keys on v0.22.5 and main `cb757fac59` (98.1%) |
+| Desktop | this pack, `locales/ko.desktop.yaml` | 6,164 / 6,312 base keys and 1,228 / 1,237 redesign keys at `60f02fd5d09` |
 
-Checked against [v0.22.5](https://github.com/NousResearch/hermes-agent/releases/tag/v0.22.5) and [main `cb757fac59`](https://github.com/NousResearch/hermes-agent/commit/cb757fac59c92b49e9b8f2910e5cd7ab75efffdd) on 2026-10-23. Version 0.2.4 adds 349 translations for the catalog, subagent routing, usage and billing, chat commands and recovery messages, and updates four existing strings whose English source changed. The file contains 5,373 entries, including 91 legacy keys retained for older Hermes versions; newer versions ignore those keys.
-
-The remaining 102 keys split in two. 69 need no translation: brand names, identifiers, example URLs and pure placeholders such as `{0} · {1}`. The other 33 require conditional wording, optional fragments, or array/object values that the text-only pack cannot express faithfully. Examples include on/off labels, optional reset times and rotating composer placeholders. Those keep their English wording until Desktop supports a richer override or ships Korean itself. Values identical to English are deliberately left out, so they follow the current English catalog. Desktop entries whose English value is a function are written as positional strings (`"{0}분 전"`), as the pack format requires.
-
-Coverage counts the main Desktop catalog, not every visible string. For example, `Add context` is still hardcoded in upstream `apps/desktop/src/app/chat/use-chat-bar-state.ts`, and plugin-specific interfaces use their own catalogs; this language pack cannot override those.
+Version 0.3.0 translates the settings home, sidebar, browser sign-in, machine updates, worktree storage warnings and voice call options. The catalog has 7,568 entries, including strings used by earlier Desktop versions. At the upstream revision listed above, 157 indexed entries use the bundled fallback, including structured values and version-specific consent text.
 
 `locales/ko.yaml` is intentionally empty: the bundled core catalog already covers it, and the validator requires the file to exist.
 
